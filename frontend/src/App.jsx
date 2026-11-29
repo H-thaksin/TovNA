@@ -6,14 +6,14 @@ import {
   Route,
   Routes,
   useLocation,
+  useNavigate,
 } from "react-router-dom";
 
 import { TOKEN_KEY, fetchCurrentUser } from "./lib/api";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import AuthModal from "./components/AuthModal";
-
+import AuthPage from "./pages/AuthPage";
 // Customer pages
 import Home from "./pages/Home";
 import Destinations from "./pages/Destinations";
@@ -100,15 +100,18 @@ function AdminGuard({ user, authReady }) {
 }
 
 export default function App() {
-  const [authMode, setAuthMode] = useState(null);
   const [user, setUser] = useState(null);
   const [authReady, setAuthReady] = useState(false);
 
   const location = useLocation();
   const isAdminPage = location.pathname.startsWith("/admin");
 
-  const openLogin = () => setAuthMode("login");
-  const openSignup = () => setAuthMode("signup");
+  const navigate = useNavigate();
+  const isAuthPage = ["/login", "/signup"].includes(location.pathname);
+
+  // Open the full login / signup page and remember where the person was.
+  const openLogin = () => navigate("/login", { state: { from: location } });
+  const openSignup = () => navigate("/signup", { state: { from: location } });
 
   // Restore the login session after a page refresh.
   useEffect(() => {
@@ -153,6 +156,28 @@ export default function App() {
         <Routes>
           {/* Customer website routes */}
           <Route path="/" element={<Home />} />
+          <Route
+            path="/login"
+            element={
+              <AuthPage
+                mode="login"
+                user={user}
+                authReady={authReady}
+                onSuccess={setUser}
+              />
+            }
+          />
+          <Route
+            path="/signup"
+            element={
+              <AuthPage
+                mode="signup"
+                user={user}
+                authReady={authReady}
+                onSuccess={setUser}
+              />
+            }
+          />
           <Route path="/destinations" element={<Destinations />} />
           <Route path="/tours" element={<Tours />} />
           <Route path="/activities" element={<Activities />} />
@@ -237,7 +262,7 @@ export default function App() {
       )}
 
       {/* Login and registration modal */}
-      {authMode && (
+      {/* {authMode && (
         <AuthModal
           mode={authMode}
           onClose={() => setAuthMode(null)}
@@ -249,7 +274,7 @@ export default function App() {
             setAuthMode(null);
           }}
         />
-      )}
+      )} */}
     </>
   );
 }

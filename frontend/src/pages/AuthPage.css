@@ -1,0 +1,357 @@
+/* =========================================================
+   TovNa - Login / Signup page
+   Classes start with "au-". Uses the site's --tovna-* colors.
+   ========================================================= */
+
+.au-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  min-height: 100vh;
+  background: #fff;
+}
+
+.au-page--loading {
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Brand panel ---------- */
+.au-brand {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: #fff;
+}
+
+.au-brand-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.au-brand-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(11, 35, 33, 0.5),
+    rgba(11, 35, 33, 0.92)
+  );
+}
+
+.au-brand-content {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  padding: 48px;
+}
+
+.au-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 36px;
+  font-family: var(--tovna-display, Georgia, serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.au-logo-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0f766e, #0b2321);
+  color: #fcd34d;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.au-logo-a {
+  color: #fff;
+}
+
+.au-logo-b {
+  color: var(--tovna-accent, #f59e0b);
+}
+
+.au-brand h2 {
+  margin-bottom: 12px;
+  font-family: var(--tovna-display, Georgia, serif);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.au-brand p {
+  margin-bottom: 22px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+}
+
+.au-points {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.au-points li {
+  position: relative;
+  padding-left: 28px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.95rem;
+}
+
+.au-points li::before {
+  content: "✓";
+  position: absolute;
+  top: 1px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--tovna-accent, #f59e0b);
+  color: #0e1b1a;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+/* ---------- Form panel ---------- */
+.au-panel {
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  background: var(--tovna-bg, #f8faf9);
+}
+
+.au-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 36px;
+  border: 1px solid var(--tovna-border, #e3e9e6);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(14, 27, 26, 0.08);
+}
+
+.au-back {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--tovna-muted, #5b6573);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.au-back:hover {
+  color: var(--tovna-primary, #0b6b63);
+}
+
+.au-card h1 {
+  margin-bottom: 6px;
+  color: var(--tovna-text, #17202a);
+  font-family: var(--tovna-display, Georgia, serif);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.au-sub {
+  margin-bottom: 24px;
+  color: var(--tovna-muted, #5b6573);
+}
+
+.au-error {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid #f5c2c0;
+  border-radius: 12px;
+  background: #fff0f0;
+  color: #b42318;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.au-form {
+  display: grid;
+  gap: 18px;
+}
+
+.au-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.au-field label {
+  color: var(--tovna-text, #17202a);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.au-field input {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 1px solid var(--tovna-border, #d5ddd9);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--tovna-text, #17202a);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.au-field input::placeholder {
+  color: #94a3a0;
+}
+
+.au-field input:focus {
+  border-color: var(--tovna-primary, #0b6b63);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(11, 107, 99, 0.18);
+}
+
+.au-password {
+  position: relative;
+}
+
+.au-password input {
+  padding-right: 52px;
+}
+
+.au-eye {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tovna-muted, #5b6573);
+  transform: translateY(-50%);
+}
+
+.au-eye:hover {
+  background: var(--tovna-primary-soft, #e6f4f1);
+  color: var(--tovna-primary, #0b6b63);
+}
+
+.au-hint {
+  color: var(--tovna-muted, #5b6573);
+  font-size: 0.82rem;
+}
+
+.au-hint.is-ok {
+  color: #146c43;
+  font-weight: 600;
+}
+
+.au-submit {
+  min-height: 52px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--tovna-primary, #0b6b63);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.au-submit:hover:not(:disabled) {
+  background: var(--tovna-primary-dark, #084f49);
+}
+
+.au-submit:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.au-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.au-switch {
+  margin: 22px 0 0;
+  color: var(--tovna-muted, #5b6573);
+  font-size: 0.93rem;
+  text-align: center;
+}
+
+.au-switch a {
+  color: var(--tovna-primary, #0b6b63);
+  font-weight: 700;
+}
+
+.au-submit:focus-visible,
+.au-eye:focus-visible,
+.au-back:focus-visible,
+.au-switch a:focus-visible,
+.au-logo:focus-visible {
+  outline: 3px solid rgba(245, 158, 11, 0.7);
+  outline-offset: 2px;
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 900px) {
+  .au-page {
+    grid-template-columns: 1fr;
+    min-height: 100dvh;
+  }
+
+  .au-brand {
+    min-height: 190px;
+  }
+
+  .au-brand-content {
+    padding: 24px;
+  }
+
+  .au-logo {
+    margin-bottom: 14px;
+  }
+
+  .au-brand h2,
+  .au-brand p,
+  .au-points {
+    display: none;
+  }
+
+  .au-panel {
+    align-items: start;
+    padding: 0 16px 32px;
+    margin-top: -28px;
+    position: relative;
+    z-index: 2;
+    background: transparent;
+  }
+
+  .au-card {
+    padding: 26px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-field input,
+  .au-submit {
+    transition: none;
+  }
+}
