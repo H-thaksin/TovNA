@@ -6,6 +6,7 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
+import logo from "../assets/logo.png";
 import "./AdminLayout.css";
 
 const ICONS = {
@@ -164,10 +165,11 @@ export default function AdminLayout({ user, onLogout }) {
         aria-label="Admin sidebar"
       >
         <div className="al-brand">
-          <span className="al-brand-mark" aria-hidden="true">
-            T
-          </span>
-          <div>
+          {/* TovNa logo image */}
+          <img src={logo} alt="TovNa logo" className="al-brand-logo" />
+
+          {/* TovNa brand name */}
+          <div className="al-brand-info">
             <strong>
               Tov<span>Na</span>
             </strong>

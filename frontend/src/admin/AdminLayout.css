@@ -97,6 +97,40 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+/* TovNa brand logo */
+.al-brand-logo {
+  display: block;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+/* Brand name and admin panel */
+.al-brand-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.al-brand-info strong {
+  display: block;
+  font-family: var(--tovna-display, Georgia, serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.al-brand-info strong span {
+  color: #f59e0b;
+}
+
+.al-brand-info small {
+  color: #8fb3ae;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
 
 /* ---------- Menu ---------- */
 .al-nav {
