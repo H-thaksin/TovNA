@@ -56,6 +56,8 @@
   position: relative;
 }
 
+/* ---------- TovNa Sidebar Brand ---------- */
+
 .al-brand {
   display: flex;
   align-items: center;
@@ -64,40 +66,7 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.al-brand-mark {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #0f766e, #134e4a);
-  color: #fcd34d;
-  font-family: var(--tovna-display, Georgia, serif);
-  font-size: 1.3rem;
-  font-weight: 700;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
-}
-
-.al-brand strong {
-  display: block;
-  font-family: var(--tovna-display, Georgia, serif);
-  font-size: 1.4rem;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-.al-brand strong span {
-  color: #f59e0b;
-}
-
-.al-brand small {
-  color: #8fb3ae;
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-/* TovNa brand logo */
+/* TovNa logo image */
 .al-brand-logo {
   display: block;
   flex-shrink: 0;
