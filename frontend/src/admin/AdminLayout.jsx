@@ -7,7 +7,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 import logo from "../assets/logo.png";
-import "./AdminLayout.css";
+import "./admin.css";
 
 const ICONS = {
   dashboard: (

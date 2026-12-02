@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { API_URL, TOKEN_KEY, readError } from "../lib/api";
-import "./AdminHotels.css";
 
 const PAGE_SIZE = 8;
 

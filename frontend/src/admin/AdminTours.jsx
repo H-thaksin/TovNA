@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { API_URL, TOKEN_KEY, readError } from "../lib/api";
-import "./AdminTours.css";
 
 const PAGE_SIZE = 8;
 
@@ -441,7 +440,7 @@ export default function AdminTours() {
     !activeDestinations.some((item) => String(item.id) === form.destination_id);
 
   return (
-    <section className="admin-hotels-page">
+    <section className="admin-hotels-page admin-tours-page">
       <div className="admin-hotels-heading">
         <div>
           <h1>Tours</h1>

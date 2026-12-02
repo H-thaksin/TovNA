@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { API_URL, TOKEN_KEY, readError } from "../lib/api";
-import "./AdminPayments.css";
 
 const PAGE_SIZE = 8;
 

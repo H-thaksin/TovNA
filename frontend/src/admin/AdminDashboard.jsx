@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { API_URL, TOKEN_KEY, readError } from "../lib/api";
-import "./AdminDashboard.css";
 
 const ICONS = {
   bookings: (
